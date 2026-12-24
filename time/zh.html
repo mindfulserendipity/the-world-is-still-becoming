@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>时间曾经有别的形状 · 线上展览</title>
+<meta name="description" content="在一座暗场里自由走动。六件装置，一个 AI 尾声。当人靠近，时间获得形状。">
+<link rel="icon" href="orbit.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="cover">
+<canvas id="art" aria-hidden="true"></canvas>
+<div id="intro">
+<p class="eyebrow"><i></i>THE OTHER SHAPES OF TIME</p>
+<h1>时间曾经<br>有别的形状</h1>
+<p class="lead">当人靠近，时间获得形状。</p>
+<div class="actions"><button class="cream" id="enter"><span data-ico="door"></span>进入展厅</button><button id="tour"><span data-ico="play"></span>自动漫游</button></div>
+</div>
+<div class="foot"><div id="clock"><span data-ico="dial"></span><time></time><span class="sub">本地时间</span></div><div class="selector"><span id="selname"></span><div id="modes"></div></div></div>
+</section>
+<main id="hall" hidden>
+<div id="still"></div>
+<canvas id="world" aria-label="三维展厅，拖动视角，方向键移动" tabindex="0"></canvas>
+<div id="hud"><div id="caption"><small></small><h2></h2><div id="choices"></div></div>
+<div id="guide"><button id="guidetoggle"></button><button id="map2"><span data-ico="map"></span>选择作品</button></div></div>
+<div id="controls"><button id="prev" title="上一件" aria-label="上一件"><span data-ico="prev"></span></button><button id="next" title="下一件" aria-label="下一件"><span data-ico="next"></span></button></div>
+<div id="joystick" aria-label="移动摇杆"><i></i></div>
+<p id="hint"></p>
+</main>
+<header><button id="home" aria-label="回到展览首页"><img src="orbit.svg" alt=""><span>线上展览</span></button>
+<nav><a class="lang" href="./" lang="en">EN</a><button id="notes">策展手记</button><button id="map"><span data-ico="map"></span>展厅地图</button><div class="rule"></div><button id="sound" aria-pressed="false"><b><i></i><i></i><i></i><i></i><i></i></b><span>声音关</span></button><button id="full" aria-label="全屏" title="全屏"><span data-ico="full"></span></button></nav>
+</header>
+<dialog id="panel"><button id="close" aria-label="关闭"><span data-ico="close"></span></button><div id="inside"></div></dialog>
+<div id="loading" hidden><img src="orbit.svg" alt="">正在进入暗场</div>
+<script src="art.js"></script><script src="shaders.js"></script><script src="space.js"></script><script src="zh.js"></script>
+<script src="relay.js"></script></body></html>

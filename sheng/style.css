@@ -1,0 +1,80 @@
+:root{--paper:#f8f5ea;--gold:#ecd6a6;--line:#efecd444;--dark:#081013;--x:5.5vw;color:var(--paper);background:var(--dark);font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;font-synthesis:none}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}body{height:100dvh;overflow:hidden}button{padding:0;background:none;color:inherit;cursor:pointer;border:none;font:inherit;transition:color .25s,background .28s,transform .3s;letter-spacing:inherit}button:hover{color:var(--gold)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #efa;outline-offset:5px}button[hidden],[hidden]{display:none!important}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+#back,#world,#shade,#glints,#film{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{background:center 50%/cover no-repeat url(cover.jpg);transform:scale(1.025);animation:breathe 38s ease-in-out alternate infinite}
+#shade{background:linear-gradient(0deg,#060b0efc 0%,#070d10df 11%,transparent 42%,#060c0e0d 78%,#060b0ec2),linear-gradient(90deg,#070e11ef,#091112bd 32%,#09101230 68%,transparent);z-index:1}
+@keyframes breathe{to{transform:scale(1.12) translateX(-1.4%)}}
+header,#acts,.film-controls,#roomsTop{position:fixed;left:var(--x);right:var(--x);display:flex;justify-content:space-between;align-items:center;z-index:4}
+header{top:max(24px,4.25vh)}#brand,nav,nav button,.actions,.main,#watch,.eyebrow,#do,.steps{display:flex;align-items:center}
+#brand{gap:13px}#brand img{width:45px}#brand span{font:16px Georgia,serif;letter-spacing:.16em}#brand i{font:17px 'Songti SC',serif;letter-spacing:.21em;color:var(--gold)}
+nav{gap:clamp(16px,2.3vw,40px);font-size:14px}nav button{gap:12px;min-height:40px}.divider{width:1px;height:18px;background:var(--line)}.meter{display:flex;align-items:center;gap:3px;height:22px}.meter i{width:1.5px;height:6px;background:var(--gold)}.meter i:nth-child(2){height:12px;animation-delay:-.2s!important}.meter i:nth-child(3){height:19px;animation-delay:-.7s!important}.meter i:nth-child(4){height:10px;animation-delay:-.4s!important}
+#sound[aria-pressed=true] i{animation:sound 1s ease-in-out infinite alternate}@keyframes sound{from{transform:scaleY(.25)}to{transform:scaleY(1.3)}}
+#welcome,#interaction{position:fixed;z-index:2;left:var(--x);pointer-events:none}
+main button,#do{pointer-events:auto}
+#welcome{top:46%;transform:translateY(-50%);max-width:90vw}
+.eyebrow{text-transform:uppercase;letter-spacing:.235em;color:var(--gold);font-size:clamp(10px,.79vw,14px);gap:16px}.eyebrow b{font-weight:500}.eyebrow span{height:1px;width:45px;background:var(--gold)}
+h1,h2,h3,blockquote{font-family:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC',serif;font-weight:400}
+h1{font-size:min(6.65vw,11.35vh,116px);line-height:1.016;letter-spacing:-.049em;margin:3.1vh 0 2.7vh}
+h1 em{font-family:'Times New Roman',Georgia,serif;color:var(--gold);font-weight:400;letter-spacing:-.04em}
+html:lang(zh) h1{font-size:min(6.5vw,11.5vh);letter-spacing:.09em;line-height:1.2;margin-bottom:1.9vh}html:lang(zh) h1 em{font-size:.39em;font-weight:400;letter-spacing:0}
+#hook{font:clamp(16px,1.35vw,24px)/1.5 Georgia,"Songti SC",serif;color:#eee9dd}
+.actions{gap:36px;margin-top:4.3vh}
+.main{height:54px;border-radius:56px;padding:0 27px;color:#081316;background:var(--paper);font-size:15px;font-weight:500;gap:26px;justify-content:center}.main:hover{background:var(--gold);color:var(--dark);transform:translateY(-2px)}.main svg{width:22px;transition:transform .3s}.main:hover svg{transform:translateX(4px)}
+#watch{gap:13px;font-size:15px;min-height:48px}#watch small,#counter,.film-controls span{font:12px ui-monospace,monospace;color:#bfbcaf}
+.play{width:34px;height:34px;border-radius:50%;border:1px solid #fffa;display:grid;place-items:center}.play:after{content:"";margin-left:3px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--paper)}
+#acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.25vw;bottom:5.8vh}
+#acts button{border-top:1px solid var(--line);padding:2.55vh 0 .75vh;display:flex;align-items:center;text-align:left;gap:1.15vw;position:relative}
+#acts button:after{content:"";position:absolute;top:-1px;left:0;background:var(--gold);height:1px;width:0;transition:width .4s}
+#acts button:hover:after,#acts button:focus-visible:after{width:100%}
+#acts img,.directory img{height:clamp(37px,4.1vw,75px);width:clamp(37px,4.1vw,75px);object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #efd9ac4a;transition:transform .32s}
+#acts button:hover img{transform:scale(1.1)}
+#acts small,.directory small{display:block;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-size:10px;margin-bottom:8px}
+#acts strong{font:400 clamp(16px,1.53vw,28px)/1.13 Georgia,"Songti SC",serif}
+#world,#visit,#player,#film,body:not([data-view=home]) #glints,body:not([data-view=home]) #acts,body:not([data-view=home]) #welcome{display:none}
+body[data-view=visit] :is(#visit,#world),body[data-view=film] :is(#player,#film){display:block}
+body[data-view=visit] #world{pointer-events:auto;touch-action:none;cursor:grab;outline:none}
+body[data-view=visit] #world:active{cursor:grabbing}
+body[data-view=visit] #shade{background:linear-gradient(0deg,#050b0ff5,#050b0f95 18%,transparent 48%,transparent 75%,#070b0ede)}
+#roomsTop{top:calc(max(24px,4.25vh) + 64px);pointer-events:none}
+.menu,.micro,#toggle,#leave{padding:11px 18px;border:1px solid #ffffff50;background:#0b171a70;backdrop-filter:blur(18px);border-radius:30px;font-size:13px}
+.menu{display:flex;gap:11px;align-items:center}.menu i{width:14px;height:9px;border-top:1px solid;border-bottom:1px solid}
+#help{font-size:16px;padding:0;width:39px;height:39px}
+#interaction{bottom:7.9vh;width:min(76vw,1000px)}
+h2{font-size:clamp(35px,3.9vw,69px);line-height:1.07;margin:14px 0 15px;letter-spacing:-.035em;text-wrap:balance}
+#how{color:#efece2;font-size:clamp(15px,1.1vw,19px);line-height:1.55;max-width:705px}
+#do{gap:14px;margin-top:22px;width:fit-content}#do .main{font-size:14px;padding:0 22px;height:44px}
+.link{font-size:14px;line-height:2;border-bottom:1px solid #fff7;margin-left:8px}
+.steps{position:fixed;z-index:2;right:var(--x);bottom:8vh;gap:16px}.steps button{font-size:23px;border:1px solid #fff9;width:48px;height:48px;border-radius:50%}.steps button:hover{background:#fff2}
+#track{display:flex;gap:6px;position:fixed;bottom:3.9vh;left:var(--x);right:var(--x);z-index:2}
+#track button{flex:1;padding:10px 0}#track button:after{display:block;content:'';height:2px;background:#ffffff40}#track button[aria-current=true]:after{background:var(--gold)}
+#notify{position:fixed;z-index:6;top:21%;left:50%;transform:translateX(-50%);border:1px solid #ffffff2c;color:var(--paper);background:#081012de;padding:12px 22px;border-radius:27px;pointer-events:none;font-size:14px;opacity:0;transition:opacity .4s;text-align:center;max-width:85vw;width:max-content}
+#notify.shown{opacity:1}#film{background:#020506;object-fit:contain;pointer-events:auto}
+body[data-view=film] #shade{background:linear-gradient(0deg,#000c,transparent 25%,transparent 75%,#000c)}
+#leave{position:fixed;z-index:2;top:calc(max(24px,4.25vh) + 58px);left:var(--x)}
+.film-controls{font-size:14px;gap:18px;bottom:4.3vh}#seek{flex:1;min-width:5px;accent-color:var(--gold);cursor:pointer}#cc{font-weight:600;border-bottom:1px solid transparent;padding:6px}#cc[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#cue{z-index:2;position:fixed;width:90vw;left:5%;bottom:13vh;text-shadow:0 1px 4px #000,0 2px 10px #000;text-align:center;font:clamp(20px,2.05vw,36px)/1.4 Georgia,"Songti SC",serif;text-wrap:balance;pointer-events:none}
+dialog{position:fixed;inset:0 0 0 auto;margin:0;background:#0f1c1e;color:var(--paper);border:none;border-left:1px solid var(--line);width:min(600px,100vw);height:100dvh;max-width:100%;max-height:100dvh;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#0007;backdrop-filter:blur(6px)}
+#close{position:sticky;top:25px;float:right;margin:25px 26px 0 0;border-radius:50%;width:42px;height:42px;border:1px solid var(--line);font:26px Georgia;background:#102326;z-index:1}
+article{padding:86px 9% 80px;line-height:1.65;color:#d5d9d4}
+article h2{margin:26px 0 31px;font-size:43px;color:var(--paper);line-height:1.12}
+article h3{color:var(--gold);font-size:24px;margin:30px 0 8px}article p{margin:0 0 19px;font-weight:350}article blockquote{font-size:24px;color:var(--gold);line-height:1.45;margin:30px 0;border-top:1px solid var(--line);padding:25px 0 0}
+article .main{margin-top:35px}article code{display:block;background:#ffffff0b;padding:13px;color:var(--gold);overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px}article .micro{margin:20px 12px 0 0}article a{color:var(--gold)}
+.directory{display:flex;text-align:left;width:100%;gap:19px;align-items:center;border-top:1px solid var(--line);padding:16px 0;font:20px/1.22 Georgia,'Songti SC',serif}.directory small{font-family:Arial,'Pingfang SC',sans-serif}
+@media(max-width:850px){#acts{gap:12px}#acts img{display:none}#acts small{font-size:9px}#acts strong{font-size:16px}h1{font-size:8.8vw}.steps{gap:9px}.steps button{width:40px;height:40px}#brand span{font-size:14px}#brand i{display:none}#soundlabel{display:none}}
+@media(max-width:660px){:root{--x:6vw}#full,.divider{display:none}header{top:max(18px,env(safe-area-inset-top))}nav{font-size:13px;gap:16px}#brand{gap:8px}#brand span{font-size:11px;letter-spacing:.115em}#brand img{width:34px}
+#back{background-position:64% center}#shade{background:linear-gradient(180deg,#050a0d9e 0%,#060d1252 25%,#060c1082 55%,#060d11de 77%,#060c10 100%),linear-gradient(90deg,#05091360,transparent)}
+#welcome{top:45%;width:88%}h1{font-size:min(12.3vw,9.9vh);line-height:1.06;margin:25px 0 22px}h1 em{display:block;font-size:1.1em}html:lang(zh) h1{font-size:11.4vw;margin-bottom:25px}html:lang(zh) h1 em{font-size:.59em}
+.eyebrow{font-size:10px;letter-spacing:.15em;gap:10px}.eyebrow span{width:23px}#hook{font-size:17px;max-width:315px}
+.actions{gap:18px;margin-top:30px;flex-wrap:wrap}.main{gap:10px;padding:0 18px;height:47px;font-size:14px}.main svg{width:17px}#watch{gap:9px;font-size:14px}#watch small{display:none}.play{width:28px;height:28px}
+#acts{bottom:max(3.8vh,env(safe-area-inset-bottom));gap:7px}#acts button{flex-direction:column;align-items:center;gap:9px;padding-top:15px}#acts img{display:block;width:11vw;height:11vw}#acts small{font-size:10px;letter-spacing:.05em;margin:0}#acts strong{display:none}
+#roomsTop{top:76px}#interaction{bottom:14.4%;width:88vw}#how{font-size:14px}#do{gap:9px;flex-wrap:wrap;margin-top:16px}#do .main{height:40px;font-size:13px;padding:0 14px}#alt,.link{font-size:12px;margin:0;padding:10px}.link{padding:4px 0}h2{font-size:min(8.5vw,40px);margin:12px 0}#track{bottom:1.4%}.steps{bottom:5.5%;width:88%;justify-content:space-between}
+.film-controls{gap:10px}#cue{bottom:22%;font-size:20px}#notify{font-size:13px;top:23%}
+article h2{font-size:36px}article{font-size:15px}}
+@media(max-height:635px) and (orientation:landscape){header{top:10px}#brand img{width:29px}#acts img,#acts strong,#hook,#watch small{display:none}#acts button{padding:12px 0 0}#acts{bottom:4vh}h1,html:lang(zh) h1{font-size:min(7vw,11vh);margin:14px 0}h1 em{display:inline}#welcome{top:48%}.actions{margin-top:12px}.main{height:40px}.steps{bottom:10vh}#track{bottom:1.5vh}#how{font-size:13px}#interaction{width:70vw;bottom:10vh}h2{font-size:26px;margin:6px 0}#roomsTop,#leave{top:56px}#do{margin-top:9px}#cue{bottom:19%}#notify{top:16%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.hidden #visit,body.hidden header,body.hidden #shade{visibility:hidden}
+body.fallback #world{opacity:0}
+html:lang(zh) #acts strong{font-size:clamp(13px,1.08vw,21px)}
+@media(max-width:660px){html:lang(zh) #acts strong{display:none}}

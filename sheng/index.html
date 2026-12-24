@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080f11">
+<title>Everything Becomes an Author · 生生</title>
+<meta name="description" content="An interactive exhibition in five movements. Play a stranger’s instrument, trace a river, and pass on a new rule for making art.">
+<meta property="og:title" content="Everything Becomes an Author · 生生"><meta property="og:image" content="cover.jpg">
+<link rel="icon" href="seed.svg"><link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="cover.jpg">
+<script src="rules.js" defer></script><script src="light.js" defer></script><script src="engine.js" defer></script><script src="exhibit.js" defer></script>
+</head>
+<body data-view="home">
+<div id="back"></div><canvas id="glints" aria-hidden="true"></canvas>
+<canvas id="world" tabindex="0" aria-label="Exhibition space"></canvas>
+<video id="film" playsinline preload="none" muted poster="cover.jpg"></video>
+<audio id="score" preload="none" src="voice.m4a"></audio><div id="shade"></div>
+<header>
+<button id="brand" aria-label="Sheng Sheng · Home"><img src="seed.svg" alt=""><span>SHENG SHENG</span><i>生生</i></button>
+<nav><button id="about" data-t="about"></button><button id="lang">中文</button><span class="divider"></span>
+<button id="sound" aria-pressed="false"><span class="meter"><i></i><i></i><i></i><i></i><i></i></span><span id="soundlabel"></span></button>
+<button id="full" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></nav></header>
+<main>
+<section id="welcome">
+<p class="eyebrow"><span></span><b data-t="kicker"></b></p>
+<h1 id="headline">Everything<br>Becomes <em>an Author</em></h1>
+<p id="hook" data-t="hook"></p>
+<div class="actions"><button class="main" id="enter"><span data-t="enter"></span><svg viewBox="0 0 25 25"><path d="M2 12.5H22M14 4L22 12.5L14 21"/></svg></button>
+<button id="watch"><i class="play"></i><span data-t="watch"></span><small>01:46</small></button></div></section>
+<section id="visit">
+<div id="roomsTop"><button class="menu" id="index"><i></i><span data-t="index"></span></button><button class="micro" id="help">?</button></div>
+<div id="interaction">
+<div class="eyebrow" id="act"></div><h2 id="name"></h2>
+<p id="how"></p>
+<div id="do"><button class="main" id="make"></button><button id="alt" class="micro"></button><button id="notes" class="link" data-t="note"></button></div>
+</div>
+<div class="steps"><button id="prev" aria-label="Previous">←</button><span id="counter"></span><button id="next" aria-label="Next">→</button></div>
+<div id="track"></div></section>
+<section id="player">
+<button id="leave" data-t="closefilm"></button><div id="cue" aria-live="off"></div>
+<div class="film-controls"><button id="toggle"></button><span id="runtime"></span><input type="range" id="seek" aria-label="Film position" min="0" max="106" step="0.1" value="0"><span>01:46</span><button id="cc" aria-pressed="true">CC</button></div>
+</section>
+<footer id="acts"></footer>
+</main><div id="notify" role="status"></div>
+<dialog id="panel"><button id="close" aria-label="Close">×</button><article id="content"></article></dialog>
+<noscript>Please enable JavaScript to visit this exhibition.</noscript>
+<script defer src="relay.js"></script></body></html>
